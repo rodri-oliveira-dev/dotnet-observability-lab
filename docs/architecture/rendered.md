@@ -18,11 +18,17 @@ graph LR
   Lab@{ shape: rectangle, label: "dotnet-observability-lab" }
   Aspire@{ shape: rectangle, label: "Aspire development environment" }
   ApiClient -. "`Exercises the lab through HTTP`" .-> Lab
-  Developer -. "`Develops and studies the reference 
-implementation`" .-> Lab
-  Developer -. "`Runs and inspects the local environment`" .-> Aspire
+  Developer -. "`Develops and studies the
+reference implementation`" .-> Lab
+  Developer -. "`Runs and inspects
+the local environment`" .-> Aspire
   Lab -. "`[...]`" .-> Aspire
   Aspire -. "`[...]`" .-> Lab
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class Lab primary
+  classDef gray fill:#737373,stroke:#525252,color:#fafafa
+  class Aspire gray
+  linkStyle 0,1,2,3,4 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
 ### C4 Level 3 - Ingestion.Api
@@ -40,13 +46,22 @@ graph LR
   LabIngestionApiIngestionPersistence@{ shape: rectangle, label: "EF Core transactional persistence" }
   LabRedis@{ shape: cylinder, label: "Redis" }
   LabPostgresql@{ shape: cylinder, label: "PostgreSQL" }
-  ApiClient -. "`POST /values with Idempotency-Key`" .-> LabIngestionApiValuesEndpoint
+  ApiClient -. "`POST /values with
+Idempotency-Key`" .-> LabIngestionApiValuesEndpoint
   LabIngestionApiValuesEndpoint -. "`Delegates the validated request`" .-> LabIngestionApiIngestionUseCase
-  LabIngestionApiIngestionUseCase -. "`Reads original receipt or commits value 
-and Outbox`" .-> LabIngestionApiIngestionPersistence
-  LabIngestionApiIngestionPersistence -. "`Uses ingestion_db and its unique key 
-constraint`" .-> LabPostgresql
-  LabIngestionApiIngestionUseCase -. "`Optionally caches committed receipts`" .-> LabRedis
+  LabIngestionApiIngestionUseCase -. "`Reads original receipt or
+commits value and Outbox`" .-> LabIngestionApiIngestionPersistence
+  LabIngestionApiIngestionPersistence -. "`Uses ingestion_db and
+its unique key constraint`" .-> LabPostgresql
+  LabIngestionApiIngestionUseCase -. "`Optionally caches
+committed receipts`" .-> LabRedis
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class LabIngestionApiValuesEndpoint,LabIngestionApiIngestionUseCase,LabIngestionApiIngestionPersistence primary
+  classDef secondary fill:#0284c7,stroke:#0369a1,color:#f0f9ff
+  class LabRedis secondary
+  classDef green fill:#428a4f,stroke:#2d5d39,color:#f8fafc
+  class LabPostgresql green
+  linkStyle 0,1,2,3,4 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
 ### C4 Level 3 - Ingestion.Outbox.Worker
@@ -62,12 +77,20 @@ graph LR
   LabIngestionOutboxWorkerRabbitPublisher@{ shape: rectangle, label: "RabbitMQ publisher adapter" }
   LabPostgresql@{ shape: cylinder, label: "PostgreSQL" }
   LabRabbitmq@{ shape: horizontal-cylinder, label: "RabbitMQ" }
-  LabIngestionOutboxWorkerOutboxPoller -. "`Passes versioned event and stable 
-message ID`" .-> LabIngestionOutboxWorkerRabbitPublisher
-  LabIngestionOutboxWorkerOutboxPoller -. "`Claims pending Outbox records and 
-commits confirmed publication`" .-> LabPostgresql
-  LabIngestionOutboxWorkerRabbitPublisher -. "`Mandatory persistent publish with broker 
-confirmation`" .-> LabRabbitmq
+  LabIngestionOutboxWorkerOutboxPoller -. "`Passes versioned event
+and stable message ID`" .-> LabIngestionOutboxWorkerRabbitPublisher
+  LabIngestionOutboxWorkerOutboxPoller -. "`Claims pending Outbox
+records and commits
+confirmed publication`" .-> LabPostgresql
+  LabIngestionOutboxWorkerRabbitPublisher -. "`Mandatory persistent publish
+with broker confirmation`" .-> LabRabbitmq
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class LabIngestionOutboxWorkerOutboxPoller,LabIngestionOutboxWorkerRabbitPublisher primary
+  classDef green fill:#428a4f,stroke:#2d5d39,color:#f8fafc
+  class LabPostgresql green
+  classDef red fill:#AC4D39,stroke:#853A2D,color:#FBD3CB
+  class LabRabbitmq red
+  linkStyle 0,1,2 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
 ### C4 Level 3 - Consolidation.Api
@@ -85,8 +108,13 @@ graph LR
   LabPostgresql@{ shape: cylinder, label: "PostgreSQL" }
   ApiClient -. "`GET /consolidated`" .-> LabConsolidationApiConsolidatedEndpoint
   LabConsolidationApiConsolidatedEndpoint -. "`Requests last durable snapshot`" .-> LabConsolidationApiConsolidatedQuery
-  LabConsolidationApiConsolidatedQuery -. "`Reads consolidation_db without ingestion 
-or broker dependency`" .-> LabPostgresql
+  LabConsolidationApiConsolidatedQuery -. "`Reads consolidation_db without
+ingestion or broker dependency`" .-> LabPostgresql
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class LabConsolidationApiConsolidatedEndpoint,LabConsolidationApiConsolidatedQuery primary
+  classDef green fill:#428a4f,stroke:#2d5d39,color:#f8fafc
+  class LabPostgresql green
+  linkStyle 0,1,2 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
 ### C4 Level 3 - Consolidation.Worker
@@ -105,9 +133,17 @@ graph LR
   LabPostgresql@{ shape: cylinder, label: "PostgreSQL" }
   LabRabbitmq -. "`Delivers ValueReceived.v1`" .-> LabConsolidationWorkerRabbitConsumer
   LabConsolidationWorkerRabbitConsumer -. "`Passes validated neutral event`" .-> LabConsolidationWorkerInboxProcessor
-  LabConsolidationWorkerInboxProcessor -. "`Claims Inbox and updates aggregate`" .-> LabConsolidationWorkerConsolidationStore
-  LabConsolidationWorkerConsolidationStore -. "`Commits Inbox and total to 
-consolidation_db`" .-> LabPostgresql
+  LabConsolidationWorkerInboxProcessor -. "`Claims Inbox and
+updates aggregate`" .-> LabConsolidationWorkerConsolidationStore
+  LabConsolidationWorkerConsolidationStore -. "`Commits Inbox and total
+to consolidation_db`" .-> LabPostgresql
+  classDef red fill:#AC4D39,stroke:#853A2D,color:#FBD3CB
+  class LabRabbitmq red
+  classDef primary fill:#3b82f6,stroke:#2563eb,color:#eff6ff
+  class LabConsolidationWorkerRabbitConsumer,LabConsolidationWorkerInboxProcessor,LabConsolidationWorkerConsolidationStore primary
+  classDef green fill:#428a4f,stroke:#2d5d39,color:#f8fafc
+  class LabPostgresql green
+  linkStyle 0,1,2,3 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
 ### ValueReceived.v1 - accepted write to independent consolidated read
@@ -143,6 +179,17 @@ confirmation`" .-> LabPostgresql
 request)`" .-> LabConsolidationApi
   LabConsolidationApi -. "`Read latest total from consolidation_db`" .-> LabPostgresql
   LabConsolidationApi -. "`HTTP 200 + durable snapshot`" .-> ApiClient
+  classDef indigo fill:#6366f1,stroke:#4f46e5,color:#eef2ff
+  class LabIngestionApi,LabConsolidationApi indigo
+  classDef secondary fill:#0284c7,stroke:#0369a1,color:#f0f9ff
+  class LabRedis secondary
+  classDef amber fill:#A35829,stroke:#7E451D,color:#FFE0C2
+  class LabIngestionOutboxWorker,LabConsolidationWorker amber
+  classDef green fill:#428a4f,stroke:#2d5d39,color:#f8fafc
+  class LabPostgresql green
+  classDef red fill:#AC4D39,stroke:#853A2D,color:#FBD3CB
+  class LabRabbitmq red
+  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
 ### C4 Level 2 - Containers
@@ -164,31 +211,37 @@ graph LR
   LabPostgresql@{ shape: cylinder, label: "PostgreSQL" }
   LabRedis@{ shape: cylinder, label: "Redis" }
   LabRabbitmq@{ shape: horizontal-cylinder, label: "RabbitMQ" }
-  ApiClient -. "`Submits values in the target write flow`" .-> LabIngestionApi
-  ApiClient -. "`Reads the consolidated result in the 
-target read flow`" .-> LabConsolidationApi
-  LabIngestionApi -. "`Uses ingestion_db as ingestion_app`" .-> LabPostgresql
-  LabIngestionOutboxWorker -. "`Uses ingestion_db as ingestion_app`" .-> LabPostgresql
-  LabConsolidationApi -. "`Uses consolidation_db as 
-consolidation_app`" .-> LabPostgresql
-  LabConsolidationWorker -. "`Uses consolidation_db as 
-consolidation_app`" .-> LabPostgresql
-  LabIngestionApi -. "`Receives Redis for HTTP idempotency fast 
-path`" .-> LabRedis
-  LabIngestionOutboxWorker -. "`Publishes persistent integration events 
-with broker confirmations`" .-> LabRabbitmq
-  LabConsolidationWorker -. "`Declares durable exchange, queue and 
-routing binding`" .-> LabRabbitmq
-  LabRabbitmq -. "`Delivers versioned integration events 
-with manual acknowledgements`" .-> LabConsolidationWorker
-  Developer -. "`Runs and inspects the local environment`" .-> AspireAppHostDashboard
-  LabIngestionApi -. "`Exports OpenTelemetry spans, metrics and 
-logs via OTLP`" .-> AspireAppHostDashboard
-  LabIngestionOutboxWorker -. "`Exports Outbox producer spans and 
-telemetry via OTLP`" .-> AspireAppHostDashboard
-  LabConsolidationApi -. "`Exports independent HTTP read traces and 
-telemetry via OTLP`" .-> AspireAppHostDashboard
-  LabConsolidationWorker -. "`Exports RabbitMQ consumer/Inbox spans 
+  ApiClient -. "`Submits values in
+the target write flow`" .-> LabIngestionApi
+  ApiClient -. "`Reads the consolidated
+result in the target read flow`" .-> LabConsolidationApi
+  LabIngestionApi -. "`Uses ingestion_db
+as ingestion_app`" .-> LabPostgresql
+  LabIngestionOutboxWorker -. "`Uses ingestion_db
+as ingestion_app`" .-> LabPostgresql
+  LabConsolidationApi -. "`Uses consolidation_db
+as consolidation_app`" .-> LabPostgresql
+  LabConsolidationWorker -. "`Uses consolidation_db
+as consolidation_app`" .-> LabPostgresql
+  LabIngestionApi -. "`Receives Redis for HTTP
+idempotency fast path`" .-> LabRedis
+  LabIngestionOutboxWorker -. "`Publishes persistent integration
+events with broker confirmations`" .-> LabRabbitmq
+  LabConsolidationWorker -. "`Declares durable exchange,
+queue and routing binding`" .-> LabRabbitmq
+  LabRabbitmq -. "`Delivers versioned
+integration events with
+manual acknowledgements`" .-> LabConsolidationWorker
+  Developer -. "`Runs and inspects
+the local environment`" .-> AspireAppHostDashboard
+  LabIngestionApi -. "`Exports OpenTelemetry spans,
+metrics and logs via OTLP`" .-> AspireAppHostDashboard
+  LabIngestionOutboxWorker -. "`Exports Outbox producer
+spans and telemetry via OTLP`" .-> AspireAppHostDashboard
+  LabConsolidationApi -. "`Exports independent HTTP read
+traces and telemetry via OTLP`" .-> AspireAppHostDashboard
+  LabConsolidationWorker -. "`Exports RabbitMQ
+consumer/Inbox spans
 and telemetry via OTLP`" .-> AspireAppHostDashboard
   AspireAppHostDashboard -. "`Orchestrates local process`" .-> LabIngestionApi
   AspireAppHostDashboard -. "`Orchestrates local process`" .-> LabIngestionOutboxWorker
@@ -196,7 +249,20 @@ and telemetry via OTLP`" .-> AspireAppHostDashboard
   AspireAppHostDashboard -. "`Orchestrates local process`" .-> LabConsolidationWorker
   AspireAppHostDashboard -. "`Orchestrates local resource`" .-> LabPostgresql
   AspireAppHostDashboard -. "`Orchestrates local resource`" .-> LabRedis
-  AspireAppHostDashboard -. "`Orchestrates local broker and its 
-management UI`" .-> LabRabbitmq
+  AspireAppHostDashboard -. "`Orchestrates local broker
+and its management UI`" .-> LabRabbitmq
+  classDef amber fill:#A35829,stroke:#7E451D,color:#FFE0C2
+  class LabIngestionOutboxWorker,LabConsolidationWorker amber
+  classDef indigo fill:#6366f1,stroke:#4f46e5,color:#eef2ff
+  class LabIngestionApi,LabConsolidationApi indigo
+  classDef gray fill:#737373,stroke:#525252,color:#fafafa
+  class AspireAppHostDashboard gray
+  classDef green fill:#428a4f,stroke:#2d5d39,color:#f8fafc
+  class LabPostgresql green
+  classDef secondary fill:#0284c7,stroke:#0369a1,color:#f0f9ff
+  class LabRedis secondary
+  classDef red fill:#AC4D39,stroke:#853A2D,color:#FBD3CB
+  class LabRabbitmq red
+  linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 stroke:#8D8D8D,stroke-dasharray:8 4
 ```
 
