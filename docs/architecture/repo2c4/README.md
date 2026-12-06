@@ -14,10 +14,10 @@ The architecture workflow performs the preview from a clean checkout:
 
 Repo2C4 1.1.0 supports one selected C3 container per generation. The preview therefore publishes four independent Level 3 workspaces from the same snapshot and C2 model:
 
-- Ingestion.Api: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/repo2c4/c3/ingestion-api/>
-- Ingestion.Outbox.Worker: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/repo2c4/c3/ingestion-outbox-worker/>
-- Consolidation.Api: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/repo2c4/c3/consolidation-api/>
-- Consolidation.Worker: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/repo2c4/c3/consolidation-worker/>
+- Ingestion.Api: <https://rodrioliveira.com/dotnet-observability-lab/repo2c4/c3/ingestion-api/>
+- Ingestion.Outbox.Worker: <https://rodrioliveira.com/dotnet-observability-lab/repo2c4/c3/ingestion-outbox-worker/>
+- Consolidation.Api: <https://rodrioliveira.com/dotnet-observability-lab/repo2c4/c3/consolidation-api/>
+- Consolidation.Worker: <https://rodrioliveira.com/dotnet-observability-lab/repo2c4/c3/consolidation-worker/>
 
 All preview elements, relations, and generated C3 component boundaries are intentionally emitted as `requiresReview`. Repository-static evidence can support candidates and responsibility groupings, but it does not automatically prove deployment boundaries, runtime communication, message direction, or final component boundaries.
 
@@ -25,9 +25,9 @@ Generated `.c4` files and `evidence-report.md` are workflow outputs rather than 
 
 After merge, compare:
 
-- current documentation: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/>
-- Repo2C4 navigation hub: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/repo2c4/>
-- Repo2C4 C1/C2 preview: <https://rodri-oliveira-dev.github.io/dotnet-observability-lab/repo2c4/c2/>
+- current documentation: <https://rodrioliveira.com/dotnet-observability-lab/>
+- Repo2C4 navigation hub: <https://rodrioliveira.com/dotnet-observability-lab/repo2c4/>
+- Repo2C4 C1/C2 preview: <https://rodrioliveira.com/dotnet-observability-lab/repo2c4/c2/>
 - Repo2C4 Level 3 previews: the four URLs above.
 
 No existing C1, C2, C3, dynamic view, Mermaid export, or GitHub Pages root is removed by this preview.
