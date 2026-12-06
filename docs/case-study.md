@@ -219,7 +219,7 @@ These omissions and simplifications are intentional and should not be copied int
 
 ## Navigation
 
-- [Live interactive LikeC4 architecture](https://rodri-oliveira-dev.github.io/dotnet-observability-lab/)
+- [Live interactive LikeC4 architecture](https://rodrioliveira.com/dotnet-observability-lab/)
 - [GitHub-rendered architecture views](architecture/rendered.md)
 - [Architecture decisions](adr/README.md)
 - [Resilience and observability scenarios](scenarios.md)
