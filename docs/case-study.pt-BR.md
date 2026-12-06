@@ -219,7 +219,7 @@ Estas omissões e simplificações são intencionais e não devem ser copiadas p
 
 ## Navegação
 
-- [Arquitetura LikeC4 interativa ao vivo](https://rodri-oliveira-dev.github.io/dotnet-observability-lab/)
+- [Arquitetura LikeC4 interativa ao vivo](https://rodrioliveira.com/dotnet-observability-lab/)
 - [Visões de arquitetura renderizadas no GitHub](architecture/rendered.md)
 - [Decisões arquiteturais](adr/README.md)
 - [Cenários de resiliência e observabilidade](scenarios.md)
